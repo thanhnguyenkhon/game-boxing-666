@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Boxing 3D Online</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+  <!-- Màn hình Đăng nhập / Đăng ký -->
+  <div id="authScreen" class="overlay">
+    <div class="box">
+      <h2>BOXING 3D REALTIME</h2>
+      <input type="email" id="email" placeholder="Gmail">
+      <input type="password" id="pass" placeholder="Mật khẩu">
+      <input type="text" id="username" placeholder="Tên nhân vật (khi ĐK)">
+      <div class="btn-group">
+        <button onclick="handleAuth('login')">Đăng Nhập</button>
+        <button onclick="handleAuth('register')">Đăng Ký</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Chính -->
+  <div id="mainMenu" class="overlay" style="display:none;">
+    <div class="user-card">
+      <h3 id="uName">Tên: -</h3>
+      <p>ID: <span id="uId">-</span> | Sao: ⭐ <span id="uStars">0</span> (<span id="uRank">Huyền thoại</span>)</p>
+    </div>
+
+    <div class="menu-grid">
+      <button onclick="startMode('bot1v1')">🤖 BOT 1v1 (Offline)</button>
+      <button onclick="startMode('bot2v2')">🤖 BOT 2v2 (Offline)</button>
+      <button onclick="startMode('online1v1')">🌐 ONLINE 1v1</button>
+      <button onclick="startMode('online2v2')">🌐 ONLINE 2v2</button>
+    </div>
+
+    <div class="social-box">
+      <input type="number" id="searchId" placeholder="Nhập ID kết bạn">
+      <button onclick="searchFriend()">Tìm ID</button>
+      <button onclick="showLeaderboard()">🏆 Bảng Xếp Hạng</button>
+    </div>
+  </div>
+
+  <!-- Giao diện Game 3D -->
+  <div id="gameUI" style="display:none;">
+    <div id="hud">
+      <div class="bar-container"><div id="hp1" class="hp-bar"></div></div>
+      <div id="timer">60</div>
+      <div class="bar-container"><div id="hp2" class="hp-bar enemy"></div></div>
+    </div>
+
+    <!-- Nút điều khiển cảm ứng Điện thoại -->
+    <div id="mobileControls">
+      <div id="joystickZone">
+        <div id="joystickBtn"></div>
+      </div>
+      <div id="actionBtns">
+        <button class="circle-btn" onclick="triggerPunch('jab')">JAB</button>
+        <button class="circle-btn" onclick="triggerPunch('hook')">HOOK</button>
+        <button class="circle-btn" onclick="triggerPunch('upper')">UPPER</button>
+        <button class="circle-btn block-btn" onclick="triggerBlock()">BLOCK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <!-- Ép màn hình hiển thị chuẩn mobile, chống zoom và đè touch -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Game Mobile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Màn hình Đăng ký / Đăng nhập -->
+    <div id="auth-screen" class="modal">
+        <div class="modal-content">
+            <h2>ĐĂNG NHẬP / ĐĂNG KÝ</h2>
+            <input type="text" id="username" placeholder="Tên tài khoản">
+            <button id="btn-login" onclick="handleAuth()">Vào Game</button>
+        </div>
+    </div>
+
+    <!-- Khung Game chính -->
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <!-- Nút Chiến đấu đặt cố định ở góc dưới bên phải -->
+        <button id="btn-attack" style="display: none;">CHIẾN ĐẤU</button>
+    </div>
+<script src="game.js"></script>
+</body>
+</html>
